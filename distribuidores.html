@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Directorio de marcas y distribuidores de GB Automotriz."
+    />
+    <meta name="theme-color" content="#101010" />
+    <title>Distribuidores | GB Automotriz</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-root="." data-page="dealers">
+    <a class="skip-link" href="#directorio">Saltar al directorio</a>
+    <header id="site-header"></header>
+
+    <main class="site-main">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <p class="hero__eyebrow">10 marcas · 20 ubicaciones</p>
+          <h1>Nuestra red de distribuidores</h1>
+          <p>
+            Selecciona una marca para encontrar sus sucursales, inventario y canales de contacto.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container" id="directorio">
+        <p class="section__kicker">Distribuidores del Grupo</p>
+        <h2 class="section__title">Elige una marca</h2>
+        <p class="section__intro">
+          Cada página concentra las ubicaciones disponibles y te dirige al equipo correspondiente.
+        </p>
+        <p><a class="text-link" href="./ubicaciones.html">Buscar una ubicación cercana →</a></p>
+        <div class="directory-grid" id="brand-directory-grid"></div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

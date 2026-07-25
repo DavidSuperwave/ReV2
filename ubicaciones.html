@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Encuentra las ubicaciones de la red de distribuidores GB Automotriz."
+    />
+    <meta name="theme-color" content="#101010" />
+    <title>Nuestras ubicaciones | GB Automotriz</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-root="." data-page="locations">
+    <a class="skip-link" href="#location-results">Saltar a las ubicaciones</a>
+    <header id="site-header"></header>
+
+    <main class="site-main">
+      <section class="locations-hero">
+        <div class="container locations-hero__inner">
+          <p class="hero__eyebrow">Red GB Automotriz</p>
+          <h1>Nuestras ubicaciones</h1>
+          <p>
+            Encuentra la agencia más cercana, consulta su teléfono y abre la ruta exacta para
+            llegar.
+          </p>
+          <a class="text-link text-link--light" href="./distribuidores.html">Explorar por marca →</a>
+        </div>
+      </section>
+
+      <section class="locations-section container" id="location-results">
+        <div class="locations-toolbar">
+          <label class="location-search">
+            <span>Buscar una ubicación</span>
+            <span class="location-search__control">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
+              </svg>
+              <input
+                id="location-search"
+                type="search"
+                placeholder="Agencia, ciudad o dirección"
+                autocomplete="off"
+              />
+            </span>
+          </label>
+          <div class="locations-toolbar__count">
+            <span>Red de distribuidores</span>
+            <strong id="location-count" aria-live="polite">Cargando ubicaciones…</strong>
+          </div>
+        </div>
+
+        <div class="location-filters" id="location-filters" aria-label="Filtrar por ciudad"></div>
+        <button
+          class="location-view-toggle"
+          id="location-view-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          Ver en el mapa
+        </button>
+
+        <div class="locations-layout">
+          <div class="locations-list-panel">
+            <div class="locations-list" id="location-list"></div>
+            <div class="locations-empty" id="location-empty" hidden>
+              <h2>No encontramos esa ubicación</h2>
+              <p>Prueba con otra ciudad, marca o agencia.</p>
+            </div>
+          </div>
+          <aside class="network-map" aria-labelledby="network-map-title">
+            <div class="network-map__header">
+              <div>
+                <p class="section__kicker">Cobertura regional</p>
+                <h2 id="network-map-title">Mapa de la red</h2>
+              </div>
+              <p>Selecciona una ciudad para ver sus agencias.</p>
+            </div>
+            <div id="location-map"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

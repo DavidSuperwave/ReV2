@@ -1,0 +1,373 @@
+[
+  {
+    "slug": "ford",
+    "name": "Ford",
+    "inventoryMake": "FORD",
+    "sourceUrl": "https://gbautomotriz.mx/ford-direc/",
+    "logo": "assets/brands/ford-logo.png",
+    "featuredImage": "assets/brands/ford-feature.jpg",
+    "branches": [
+      {
+        "name": "Ford Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216449988848",
+        "website": "https://www.fordobregon.mx/",
+        "map": "https://maps.app.goo.gl/Ee15CFk2BT51cjGy9",
+        "phone": "644 415 2100",
+        "address": "Av. Miguel Alemán y Nainari No. 300, Col. Centro, 85000 Cd. Obregón, Son.",
+        "lat": 27.5000497,
+        "lng": -109.9301618,
+        "facebook": "https://www.facebook.com/ford.obregon.oficial/",
+        "instagram": "https://www.instagram.com/ford_obregon?"
+      },
+      {
+        "name": "Ford Los Mochis",
+        "city": "los-mochis",
+        "whatsapp": "https://wa.me/5216681030581",
+        "website": "https://www.fordmochis.mx/",
+        "map": "https://maps.app.goo.gl/EqiGabrv3oDrcCQ87",
+        "phone": "668 301 5000",
+        "address": "Av. Gral. Gabriel Leyva 656, Centro, 81220 Los Mochis, Sin.",
+        "lat": 25.798976,
+        "lng": -108.9885187,
+        "facebook": "https://www.facebook.com/FordMochisMX",
+        "instagram": "https://www.instagram.com/ford_losmochis",
+        "image": "assets/branches/ford-los-mochis.jpg"
+      },
+      {
+        "name": "Ford Culiacán",
+        "city": "culiacan",
+        "whatsapp": "https://wa.me/5216671077258",
+        "website": "https://www.fordatcsa.mx/",
+        "map": "https://maps.app.goo.gl/FQejroDAjAXErMpx8",
+        "phone": "667 758 8899",
+        "address": "Blvd. Pedro Infante 2598-A, Desarrollo Urbano Tres Ríos, 80020 Culiacán Rosales, Sin.",
+        "lat": 24.7993962,
+        "lng": -107.4188097,
+        "facebook": "https://www.facebook.com/FORDCULIACAN/",
+        "instagram": "https://www.instagram.com/fordcln",
+        "image": "assets/branches/ford-culiacan.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "lincoln",
+    "name": "Lincoln",
+    "inventoryMake": "LINCOLN",
+    "sourceUrl": "https://gbautomotriz.mx/lincoln/",
+    "logo": "assets/brands/lincoln-logo.png",
+    "featuredImage": "assets/brands/lincoln-feature.webp",
+    "branches": [
+      {
+        "name": "Lincoln Sinaloa",
+        "city": "sinaloa",
+        "whatsapp": "https://wa.me/5216677588877",
+        "website": "https://lincolnatcsa.mx/",
+        "map": "https://maps.app.goo.gl/hpfQzWDyapVup3Mv5",
+        "phone": "667 758 8877",
+        "address": "Blvd. Pedro Infante 2598 A-Poniente, Los Álamos, Congreso del Estado, 80100 Culiacán Rosales, Sin.",
+        "lat": 24.7991704,
+        "lng": -107.4190767,
+        "facebook": "https://www.facebook.com/LincolnSinaloa",
+        "instagram": "https://www.instagram.com/lincolnsinaloa/",
+        "image": "assets/branches/lincoln-sinaloa.jpg"
+      }
+    ]
+  },
+  {
+    "slug": "mazda",
+    "name": "Mazda",
+    "inventoryMake": "MAZDA",
+    "sourceUrl": "https://gbautomotriz.mx/mazda/",
+    "logo": "assets/brands/mazda-logo.png",
+    "featuredImage": "assets/brands/mazda-feature.jpg",
+    "branches": [
+      {
+        "name": "Mazda Culiacán",
+        "city": "culiacan",
+        "whatsapp": "https://wa.me/5216671450325",
+        "website": "https://www.mazda.mx/distribuidores/mazda-culiacan",
+        "map": "https://maps.app.goo.gl/6vQ6b6hVAsRxho8LA",
+        "phone": "667 758 8855",
+        "address": "Blvd. Pedro Infante Poniente 2619, Desarrollo Urbano Tres Ríos, 80020 Culiacán Rosales, Sin.",
+        "lat": 24.7990662,
+        "lng": -107.4197992,
+        "facebook": "https://www.facebook.com/mazda.culiacan",
+        "instagram": "https://www.instagram.com/mazdaculiacanmx/",
+        "image": "assets/branches/mazda-culiacan.jpg"
+      },
+      {
+        "name": "Mazda Mazatlán",
+        "city": "mazatlan",
+        "whatsapp": "https://wa.me/5216691450054",
+        "website": "https://www.mazda.mx/distribuidores/mazda-mazatlan",
+        "map": "https://maps.app.goo.gl/cnbsxNrsASRmE28P6",
+        "phone": "669 690 9500",
+        "address": "Quinta Avenida 6229, Marina Mazatlán, 82103 Mazatlán, Sin.",
+        "lat": 23.2820767,
+        "lng": -106.4468281,
+        "facebook": "https://www.facebook.com/MazdaMazatlan",
+        "instagram": "https://www.instagram.com/mazdamzt/"
+      },
+      {
+        "name": "Mazda Los Cabos",
+        "city": "los-cabos",
+        "whatsapp": "https://wa.me/5216241000558",
+        "website": "https://www.mazda.mx/distribuidores/mazda-los-cabos",
+        "map": "https://maps.app.goo.gl/Kc5rqJk1gP1YvJBm6",
+        "phone": "624 189 1000",
+        "address": "Carretera Transpeninsular Lic. Benito Juárez García 775, El Tezal, 23454 Cabo San Lucas, B.C.S.",
+        "lat": 22.9038586,
+        "lng": -109.8899488,
+        "facebook": "https://www.facebook.com/mazdaloscabosmx",
+        "instagram": "https://www.instagram.com/mazdaloscabos/"
+      }
+    ]
+  },
+  {
+    "slug": "dongfeng",
+    "name": "DFAC Dongfeng",
+    "inventoryMake": "DONGFENG",
+    "sourceUrl": "https://gbautomotriz.mx/dongfeng/",
+    "logo": "assets/brands/dongfeng-logo.png",
+    "featuredImage": "assets/brands/dongfeng-feature.jpg",
+    "branches": [
+      {
+        "name": "DFAC Dongfeng Hermosillo",
+        "city": "hermosillo",
+        "whatsapp": "https://wa.me/5216621233933",
+        "website": "https://dfacdongfeng.com/distribuidores",
+        "map": "https://maps.app.goo.gl/QFdfBnHhoi7zwuip9",
+        "phone": "662 123 3933",
+        "address": "Blvd. Luis Donaldo Colosio Murrieta 693-B, Campanario, 83249 Hermosillo, Son.",
+        "lat": 29.0843611,
+        "lng": -110.9989444,
+        "facebook": "https://www.facebook.com/profile.php?id=61557442575744",
+        "image": "assets/branches/dongfeng.png"
+      },
+      {
+        "name": "DFAC Dongfeng Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216444152100",
+        "website": "https://dfacdongfeng.com/distribuidores",
+        "map": "https://maps.app.goo.gl/m8QSUYgT3rPQo6zk7",
+        "phone": "644 222 0969",
+        "lat": 27.5008056,
+        "lng": -109.9301944,
+        "facebook": "https://www.facebook.com/profile.php?id=61557451483996",
+        "image": "assets/branches/dongfeng.png"
+      },
+      {
+        "name": "DFAC Dongfeng Culiacán",
+        "city": "culiacan",
+        "whatsapp": "https://wa.me/5216444152100",
+        "website": "https://dfacdongfeng.com/distribuidores",
+        "map": "https://maps.app.goo.gl/54mvg85rfsJCDzZy9",
+        "phone": "667 303 8702",
+        "address": "Blvd. Pedro Infante 2233, Country, Desarrollo Urbano Tres Ríos, 80020 Culiacán Rosales, Sin.",
+        "lat": 24.795813,
+        "lng": -107.429424,
+        "facebook": "https://www.facebook.com/profile.php?id=61557965932425",
+        "image": "assets/branches/dongfeng.png"
+      },
+      {
+        "name": "DFAC Dongfeng Guadalajara",
+        "city": "guadalajara",
+        "whatsapp": "https://wa.me/5213331139337",
+        "website": "https://dfacdongfeng.com/distribuidores",
+        "map": "https://maps.app.goo.gl/LVCsD4LoeY8rcdvV6",
+        "phone": "33 968 87588",
+        "address": "Av. Adolfo López Mateos Sur 6600-1, Los Gavilanes, 45640 Tlajomulco de Zúñiga, Jal.",
+        "lat": 20.5711522,
+        "lng": -103.4559334,
+        "facebook": "https://www.facebook.com/profile.php?id=61557910707266",
+        "image": "assets/branches/dongfeng.png"
+      }
+    ]
+  },
+  {
+    "slug": "jetour-soueast",
+    "name": "Jetour Soueast",
+    "inventoryMake": "JETOUR",
+    "sourceUrl": "https://gbautomotriz.mx/jetour-soueast/",
+    "logo": "assets/brands/jetour-soueast-logo.png",
+    "featuredImage": "assets/brands/jetour-soueast-feature.jpg",
+    "branches": [
+      {
+        "name": "Jetour Soueast Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216444152100",
+        "website": "https://jetoursoueast.mx",
+        "map": "https://share.google/MQC2CmihPpc9dye4s",
+        "phone": "644 204 4858",
+        "address": "Cjon. Miguel Alemán 234, Centro, Fundo Legal, 85000 Cd. Obregón, Son.",
+        "lat": 27.4929299,
+        "lng": -109.9306095,
+        "facebook": "https://www.facebook.com/jetourobregon/",
+        "instagram": "https://www.instagram.com/jetour.soueast.obregon",
+        "image": "assets/branches/jetour-obregon.jpg"
+      },
+      {
+        "name": "Jetour Soueast Culiacán",
+        "city": "culiacan",
+        "whatsapp": "https://wa.me/5216444152100",
+        "website": "https://jetoursoueast.mx",
+        "map": "https://maps.app.goo.gl/QhEmY31chxHJ4iTv8",
+        "phone": "667 751 9064",
+        "address": "Blvd. Pedro Infante 2301, Congreso del Estado, 80020 Culiacán Rosales, Sin.",
+        "lat": 24.8040566,
+        "lng": -107.4126937,
+        "facebook": "https://www.facebook.com/jetourcln/mentions/?_rdr",
+        "image": "assets/branches/jetour-culiacan.jpeg"
+      }
+    ]
+  },
+  {
+    "slug": "dodge",
+    "name": "Dodge",
+    "inventoryMake": "DODGE",
+    "sourceUrl": "https://gbautomotriz.mx/dodge/",
+    "logo": "assets/brands/dodge-logo.png",
+    "featuredImage": "assets/brands/dodge-feature.jpg",
+    "branches": [
+      {
+        "name": "Dodge Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216442361694",
+        "website": "https://automotrizdelnoroeste.mx",
+        "map": "https://share.google/GCu4dintr1zvdAncK",
+        "phone": "644 222 0568",
+        "address": "C. Jalisco 2794, entre Nainari y Morelos, Centro, Urb. No. 4, 85000 Cd. Obregón, Son.",
+        "lat": 27.5003381,
+        "lng": -109.9293848,
+        "facebook": "https://www.facebook.com/automotrizdelnoroeste",
+        "instagram": "https://www.instagram.com/automotrizdelnoroeste/",
+        "image": "assets/branches/stellantis-obregon.jpeg"
+      }
+    ]
+  },
+  {
+    "slug": "fiat",
+    "name": "Fiat",
+    "inventoryMake": "FIAT",
+    "sourceUrl": "https://gbautomotriz.mx/fiat/",
+    "logo": "assets/brands/fiat-logo.png",
+    "featuredImage": "assets/brands/fiat-feature.jpeg",
+    "branches": [
+      {
+        "name": "Fiat Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216442361694",
+        "website": "https://automotrizdelnoroeste.mx",
+        "map": "https://share.google/GCu4dintr1zvdAncK",
+        "phone": "644 222 0568",
+        "address": "C. Jalisco 2794, entre Nainari y Morelos, Centro, Urb. No. 4, 85000 Cd. Obregón, Son.",
+        "lat": 27.5003381,
+        "lng": -109.9293848,
+        "facebook": "https://www.facebook.com/automotrizdelnoroeste",
+        "instagram": "https://www.instagram.com/automotrizdelnoroeste/",
+        "image": "assets/branches/stellantis-obregon.jpeg"
+      }
+    ]
+  },
+  {
+    "slug": "jeep",
+    "name": "Jeep",
+    "inventoryMake": "JEEP",
+    "sourceUrl": "https://gbautomotriz.mx/jeep/",
+    "logo": "assets/brands/jeep-logo.png",
+    "featuredImage": "assets/brands/jeep-feature.jpg",
+    "branches": [
+      {
+        "name": "Jeep Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216442361694",
+        "website": "https://automotrizdelnoroeste.mx",
+        "map": "https://share.google/GCu4dintr1zvdAncK",
+        "phone": "644 222 0568",
+        "address": "C. Jalisco 2794, entre Nainari y Morelos, Centro, Urb. No. 4, 85000 Cd. Obregón, Son.",
+        "lat": 27.5003381,
+        "lng": -109.9293848,
+        "facebook": "https://www.facebook.com/automotrizdelnoroeste",
+        "instagram": "https://www.instagram.com/automotrizdelnoroeste/",
+        "image": "assets/branches/stellantis-obregon.jpeg"
+      }
+    ]
+  },
+  {
+    "slug": "peugeot",
+    "name": "Peugeot",
+    "inventoryMake": "PEUGEOT",
+    "sourceUrl": "https://gbautomotriz.mx/peugeot/",
+    "logo": "assets/brands/peugeot-logo.png",
+    "featuredImage": "assets/brands/peugeot-feature.jpg",
+    "branches": [
+      {
+        "name": "Peugeot Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216442361694",
+        "website": "https://automotrizdelnoroeste.mx",
+        "map": "https://maps.app.goo.gl/AR75Raz6rkWyvYEr6",
+        "phone": "644 312 5847",
+        "address": "C. Jalisco 2794, entre Nainari y Morelos, Centro, Urb. No. 4, 85000 Cd. Obregón, Son.",
+        "lat": 27.5003381,
+        "lng": -109.9293848,
+        "facebook": "https://www.facebook.com/automotrizdelnoroeste",
+        "instagram": "https://www.instagram.com/automotrizdelnoroeste/",
+        "image": "assets/branches/stellantis-obregon.jpeg"
+      },
+      {
+        "name": "Peugeot Culiacán",
+        "city": "culiacan",
+        "whatsapp": "https://wa.me/5216675027229",
+        "website": "https://stellantisculiacan.com/",
+        "map": "https://maps.app.goo.gl/5s5Tg1Gq1K3gzu1g7",
+        "phone": "667 758 8844",
+        "address": "Blvd. Pedro Infante 2598-A, Desarrollo Urbano Tres Ríos, 80020 Culiacán Rosales, Sin.",
+        "lat": 24.7992425,
+        "lng": -107.4193592,
+        "facebook": "https://www.facebook.com/PeugeotRamCuliacan/",
+        "instagram": "https://www.instagram.com/peugeotramculiacan/",
+        "image": "assets/branches/stellantis-culiacan.png"
+      }
+    ]
+  },
+  {
+    "slug": "ram",
+    "name": "RAM",
+    "inventoryMake": "RAM",
+    "sourceUrl": "https://gbautomotriz.mx/ram/",
+    "logo": "assets/brands/ram-logo.png",
+    "featuredImage": "assets/brands/ram-feature.jpg",
+    "branches": [
+      {
+        "name": "RAM Obregón",
+        "city": "obregon",
+        "whatsapp": "https://wa.me/5216442361694",
+        "website": "https://automotrizdelnoroeste.mx",
+        "map": "https://maps.app.goo.gl/AR75Raz6rkWyvYEr6",
+        "phone": "644 312 5847",
+        "address": "C. Jalisco 2794, entre Nainari y Morelos, Centro, Urb. No. 4, 85000 Cd. Obregón, Son.",
+        "lat": 27.5003381,
+        "lng": -109.9293848,
+        "facebook": "https://www.facebook.com/automotrizdelnoroeste",
+        "instagram": "https://www.instagram.com/automotrizdelnoroeste/",
+        "image": "assets/branches/stellantis-obregon.jpeg"
+      },
+      {
+        "name": "RAM Culiacán",
+        "city": "culiacan",
+        "whatsapp": "https://wa.me/5216675027229",
+        "website": "https://stellantisculiacan.com/",
+        "map": "https://maps.app.goo.gl/5s5Tg1Gq1K3gzu1g7",
+        "phone": "667 758 8844",
+        "address": "Blvd. Pedro Infante 2598-A, Desarrollo Urbano Tres Ríos, 80020 Culiacán Rosales, Sin.",
+        "lat": 24.7992425,
+        "lng": -107.4193592,
+        "facebook": "https://www.facebook.com/PeugeotRamCuliacan/",
+        "instagram": "https://www.instagram.com/peugeotramculiacan/",
+        "image": "assets/branches/stellantis-culiacan.png"
+      }
+    ]
+  }
+]

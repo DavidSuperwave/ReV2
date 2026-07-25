@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Consulta los detalles de un vehículo disponible en GB Automotriz."
+    />
+    <meta name="theme-color" content="#101010" />
+    <title>Detalle del vehículo | GB Automotriz</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-root="." data-page="vehicle">
+    <a class="skip-link" href="#vehicle-detail">Saltar al vehículo</a>
+    <header id="site-header"></header>
+
+    <main class="site-main">
+      <div class="vehicle-detail container" id="vehicle-detail">
+        <div class="catalog-state" aria-live="polite">
+          <span class="loader" aria-hidden="true"></span>
+          <span>Preparando el vehículo…</span>
+        </div>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

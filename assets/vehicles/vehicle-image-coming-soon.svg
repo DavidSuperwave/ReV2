@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen del vehículo próximamente</title>
+  <desc id="desc">Ilustración de un vehículo con la identidad de GB Automotriz.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f3f5f6"/>
+      <stop offset="1" stop-color="#dde4e7"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" x2="1">
+      <stop offset="0" stop-color="#385769"/>
+      <stop offset="1" stop-color="#183545"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#background)"/>
+  <circle cx="1050" cy="120" r="230" fill="#0a7899" opacity=".08"/>
+  <circle cx="130" cy="720" r="260" fill="#c8102e" opacity=".06"/>
+  <g transform="translate(165 235)">
+    <path d="M120 245h26l78-122c16-26 43-42 73-42h344c31 0 59 17 74 44l67 120h45c37 0 68 27 74 63l11 72c4 31-20 59-51 59H95c-31 0-55-28-50-59l12-75c6-35 32-60 63-60Z" fill="url(#car)"/>
+    <path d="m276 126-62 119h188V126H276Zm171 0v119h250l-57-99c-7-12-20-20-34-20H447Z" fill="#b9d1dc" opacity=".88"/>
+    <path d="M82 320h835" stroke="#7d99a6" stroke-width="10" opacity=".4"/>
+    <circle cx="236" cy="426" r="82" fill="#263942"/>
+    <circle cx="236" cy="426" r="38" fill="#9cafb8"/>
+    <circle cx="724" cy="426" r="82" fill="#263942"/>
+    <circle cx="724" cy="426" r="38" fill="#9cafb8"/>
+    <path d="M76 289h86M791 291h91" stroke="#f7c38e" stroke-linecap="round" stroke-width="20"/>
+  </g>
+  <text x="600" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#183545">Imagen próximamente</text>
+</svg>

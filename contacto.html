@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Contacta a GB Automotriz o encuentra el distribuidor adecuado."
+    />
+    <meta name="theme-color" content="#101010" />
+    <title>Contacto | GB Automotriz</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-root="." data-page="contact">
+    <a class="skip-link" href="#contacto">Saltar al contacto</a>
+    <header id="site-header"></header>
+
+    <main class="site-main">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <p class="hero__eyebrow">Estamos para ayudarte</p>
+          <h1>¿Con quién necesitas hablar?</h1>
+          <p>
+            Elige el camino más directo: contacto general, cotización por distribuidor o servicio
+            por marca.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-page container" id="contacto">
+        <div id="contact-vehicle-context"></div>
+
+        <section class="contact-form-panel" id="consulta" aria-labelledby="contact-form-title">
+          <div class="contact-form-panel__intro">
+            <p class="section__kicker">Consulta directa</p>
+            <h2 id="contact-form-title">Habla con el equipo general</h2>
+            <p>
+              Completa tus datos y prepararemos el mensaje para el WhatsApp general de GB
+              Automotriz: <a href="tel:+526444152100">+52 644 415 2100</a>.
+            </p>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <input id="contact-vehicle" name="vehicle" type="hidden" />
+            <div class="contact-form__grid">
+              <label class="contact-field" for="contact-name">
+                <span>Nombre completo</span>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                />
+              </label>
+              <label class="contact-field" for="contact-phone">
+                <span>Teléfono</span>
+                <input
+                  id="contact-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                />
+              </label>
+              <label class="contact-field contact-field--wide" for="contact-message">
+                <span>¿Cómo podemos ayudarte?</span>
+                <textarea id="contact-message" name="message" rows="5" required></textarea>
+              </label>
+            </div>
+            <button class="button button--primary" type="submit">Enviar consulta por WhatsApp</button>
+            <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <div class="content-grid">
+          <div class="content-copy">
+            <h2>Contacto general</h2>
+            <p>
+              Para orientación general sobre la red GB Automotriz puedes comunicarte por teléfono o
+              correo electrónico.
+            </p>
+            <ul class="contact-list">
+              <li><a href="tel:+526444152100">+52 644 415 2100</a></li>
+              <li><a href="mailto:atencion@gbautomotriz.mx">atencion@gbautomotriz.mx</a></li>
+              <li>Av. Miguel Alemán y Náinari No. 300, C.P. 85000, Ciudad Obregón, Sonora</li>
+            </ul>
+          </div>
+          <aside class="content-aside">
+            <h2>Respuesta más rápida</h2>
+            <p>
+              Para cotizar una unidad, selecciona primero la marca y ubicación. Así llegarás
+              directamente al equipo correcto.
+            </p>
+            <a class="button button--primary" href="./ubicaciones.html">Encontrar una ubicación</a>
+          </aside>
+        </div>
+
+        <div class="contact-options">
+          <article class="contact-option">
+            <h2>Cotizar un vehículo</h2>
+            <p>Encuentra la sucursal de tu marca y abre su canal directo de WhatsApp.</p>
+            <a href="./distribuidores.html">Ver distribuidores →</a>
+          </article>
+          <article class="contact-option">
+            <h2>Servicio</h2>
+            <p>Selecciona una marca y ubicación dentro del directorio de servicios.</p>
+            <a href="./servicios.html">Ir a servicios →</a>
+          </article>
+          <article class="contact-option">
+            <h2>Seminuevos</h2>
+            <p>Explora la selección actual y consulta disponibilidad con nuestro equipo.</p>
+            <a href="./seminuevos.html">Ver seminuevos →</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

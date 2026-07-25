@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen del vehículo próximamente</title>
+  <desc id="desc">Ilustración de un vehículo para el catálogo GB Automotriz.</desc>
+  <rect width="1200" height="900" fill="#f4f6f8"/>
+  <rect x="72" y="72" width="1056" height="756" rx="34" fill="#ffffff" stroke="#d8dee5" stroke-width="4"/>
+  <g transform="translate(220 275)" fill="none" stroke="#6b7785" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 285h600c34 0 60-25 60-58v-37c0-37-24-70-59-82l-101-34c-26-9-53-13-80-13H280c-39 0-77 15-105 42l-92 87H43c-24 0-43 19-43 43v15c0 20 16 37 37 37h43"/>
+    <path d="M222 284h313"/>
+    <circle cx="158" cy="286" r="63" fill="#f4f6f8"/>
+    <circle cx="616" cy="286" r="63" fill="#f4f6f8"/>
+    <path d="M184 107h339l88 86H92z"/>
+  </g>
+  <text x="600" y="735" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#334155">Imagen próximamente</text>
+</svg>

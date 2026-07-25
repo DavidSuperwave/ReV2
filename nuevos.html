@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explora el inventario de vehículos nuevos disponibles en GB Automotriz."
+    />
+    <meta name="theme-color" content="#101010" />
+    <title>Vehículos nuevos | GB Automotriz</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-root="." data-page="new" data-inventory="new">
+    <a class="skip-link" href="#inventario">Saltar al inventario</a>
+    <header id="site-header"></header>
+
+    <main class="site-main">
+      <section class="inventory-hero">
+        <div class="container inventory-hero__inner">
+          <p class="hero__eyebrow">Inventario GB Automotriz</p>
+          <h1>Vehículos nuevos</h1>
+          <p>
+            Busca por marca, modelo, año, color o tipo de vehículo y encuentra la opción ideal
+            dentro de nuestra red.
+          </p>
+        </div>
+      </section>
+
+      <section class="inventory-section container" id="inventario">
+        <div class="inventory-layout">
+          <aside class="inventory-sidebar" aria-labelledby="filter-title">
+            <h2 class="inventory-sidebar__title" id="filter-title">Filtrar inventario</h2>
+            <form class="filters" id="filters" role="search">
+              <label class="filter-field search-field">
+                <span>Buscar</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="m21 21-4.4-4.4m2.4-5.1a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
+                </svg>
+                <input
+                  id="search"
+                  name="search"
+                  type="search"
+                  placeholder="Marca, modelo o color"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="filter-field">
+                <span>Marca</span>
+                <select id="make-filter" name="make"><option value="">Todas las marcas</option></select>
+              </label>
+              <label class="filter-field">
+                <span>Modelo</span>
+                <select id="model-filter" name="model"><option value="">Todos los modelos</option></select>
+              </label>
+              <label class="filter-field">
+                <span>Tipo de vehículo</span>
+                <select id="body-filter" name="body"><option value="">Todos los tipos</option></select>
+              </label>
+              <label class="filter-field">
+                <span>Año</span>
+                <select id="year-filter" name="year"><option value="">Todos los años</option></select>
+              </label>
+              <label class="filter-field">
+                <span>Color</span>
+                <select id="color-filter" name="color"><option value="">Todos los colores</option></select>
+              </label>
+              <button class="button button--filter-reset" id="clear-filters" type="reset">
+                Limpiar filtros
+              </button>
+            </form>
+          </aside>
+
+          <div class="inventory-results">
+            <div class="inventory-results__header">
+              <div>
+                <p class="section__kicker">Disponibilidad actual</p>
+                <h2>Todos los nuevos</h2>
+              </div>
+              <p class="results-count" id="results-count" aria-live="polite">Cargando inventario…</p>
+            </div>
+            <div class="active-filters" id="active-filters" aria-live="polite"></div>
+
+            <div class="catalog-state" id="loading-state" aria-live="polite">
+              <span class="loader" aria-hidden="true"></span>
+              <span>Preparando los vehículos…</span>
+            </div>
+            <div class="card-grid" id="vehicle-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+              <div>
+                <h3>No encontramos coincidencias</h3>
+                <p>Prueba otra marca, modelo, año, tipo o color.</p>
+                <button class="button button--ghost" id="empty-clear" type="button">
+                  Ver todo el inventario
+                </button>
+              </div>
+            </div>
+            <div class="load-more-wrap">
+              <button class="button button--ghost" id="load-more" type="button" hidden>
+                Ver más vehículos
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>
