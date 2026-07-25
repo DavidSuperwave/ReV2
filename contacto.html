@@ -12,18 +12,15 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/favicon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/branding/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="./assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/syne-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/branding/gb-automotriz-logo.png" as="image" type="image/png" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./app.js" defer></script>
   </head>
   <body data-root="." data-page="contact">
     <a class="skip-link" href="#contacto">Saltar al contacto</a>
-    <header id="site-header"></header>
+    <header class="site-header" id="site-header"></header>
 
     <main class="site-main">
       <section class="page-hero">

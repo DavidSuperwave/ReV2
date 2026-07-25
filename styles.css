@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("./assets/fonts/dm-sans-latin-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/syne-latin-variable.woff2") format("woff2");
+}
+
 :root {
   --background: #f6f4f0;
   --surface: #ffffff;
@@ -116,6 +132,7 @@ button {
   position: sticky;
   z-index: 50;
   top: 0;
+  min-height: 84px;
   border-bottom: 1px solid rgb(255 255 255 / 8%);
   background: rgb(16 16 16 / 96%);
   backdrop-filter: blur(18px);
@@ -668,7 +685,6 @@ button {
   place-items: center;
   margin-bottom: 12px;
   padding: 10px 12px;
-  border: 1px solid #ebe8e2;
   border-radius: 10px;
   background: white;
 }

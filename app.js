@@ -475,7 +475,8 @@ function vehicleCard(vehicle, index) {
   const color = titleCase(vehicle.color);
   const image = vehicle.image || FALLBACK_IMAGE;
   const detailUrl = vehicleDetailUrl(vehicle);
-  const mileage = vehicle.condition === "Seminuevo" ? formatKilometers(vehicle.kilometers) : "Nuevo";
+  const mileage =
+    vehicle.condition === "Seminuevo" ? formatKilometers(vehicle.kilometers) : "";
   const price = vehiclePriceLabel(vehicle);
 
   return `
@@ -493,7 +494,7 @@ function vehicleCard(vehicle, index) {
       <div class="vehicle-card__body">
         <div class="vehicle-card__price-row">
           <strong class="vehicle-card__price">${escapeHtml(price)}</strong>
-          <span>${escapeHtml(mileage)}</span>
+          ${mileage ? `<span>${escapeHtml(mileage)}</span>` : ""}
         </div>
         <h3><a href="${detailUrl}">${escapeHtml(`${vehicle.condition} ${vehicle.year} ${make} ${model}`)}</a></h3>
         <p class="vehicle-card__specs">
@@ -751,7 +752,7 @@ function renderShell() {
     header.innerHTML = `
       <div class="container site-header__inner">
         <a class="site-header__brand" href="${route("index.html")}" aria-label="GB Automotriz — inicio">
-          <img class="site-header__logo" src="${route("assets/branding/gb-automotriz-logo.png")}" alt="GB Automotriz" />
+          <img class="site-header__logo" src="${route("assets/branding/gb-automotriz-logo.png")}" width="647" height="162" alt="GB Automotriz" />
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">
           <span class="sr-only">Abrir navegación</span>
@@ -777,7 +778,7 @@ function renderShell() {
     footer.innerHTML = `
       <div class="container site-footer__grid">
         <div>
-          <img class="site-footer__logo" src="${route("assets/branding/gb-automotriz-logo.png")}" alt="GB Automotriz" />
+          <img class="site-footer__logo" src="${route("assets/branding/gb-automotriz-logo.png")}" width="647" height="162" alt="GB Automotriz" />
           <p class="site-footer__description">Grupo líder automotriz en el noroeste de México.</p>
         </div>
         <div>
@@ -830,9 +831,15 @@ async function renderHomeBrands(newVehicles) {
   const dealerships = await loadDealerships();
   const counts = new Map();
   newVehicles.forEach((vehicle) => counts.set(vehicle.make, (counts.get(vehicle.make) || 0) + 1));
-  target.innerHTML = dealerships
+  const brandsWithInventory = dealerships
+    .map((brand) => ({
+      brand,
+      inventoryCount: counts.get(brand.inventoryMake) || 0,
+    }))
+    .filter(({ inventoryCount }) => inventoryCount > 0);
+  target.innerHTML = brandsWithInventory
     .map(
-      (brand) => `
+      ({ brand, inventoryCount }) => `
         <article class="brand-card">
           <a class="brand-card__inventory" href="${route(`nuevos.html?make=${encodeURIComponent(brand.inventoryMake)}`)}">
             <span class="brand-card__logo" aria-hidden="true">
@@ -844,7 +851,7 @@ async function renderHomeBrands(newVehicles) {
               />
             </span>
             <strong>${escapeHtml(brand.name)}</strong>
-            <span>${(counts.get(brand.inventoryMake) || 0).toLocaleString("es-MX")} unidades nuevas</span>
+            <span>${inventoryCount.toLocaleString("es-MX")} unidades nuevas</span>
           </a>
           <a class="brand-card__dealer" href="${route(`distribuidores/${brand.slug}.html`)}">Ver distribuidores →</a>
         </article>
