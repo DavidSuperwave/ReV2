@@ -10,15 +10,18 @@ const PAGE_SIZE = PAGE === "home" ? 6 : 12;
 const SEO_ORIGIN = "https://gbautomotriz.mx";
 const SEO_DEFAULT_IMAGE = `${SEO_ORIGIN}/assets/branding/dealership-hero.png`;
 const GENERAL_WHATSAPP_NUMBER = "526444152100";
-const LOCATION_MARKERS = {
-  hermosillo: { left: 61, top: 14 },
-  obregon: { left: 59, top: 30 },
-  "los-mochis": { left: 53, top: 43 },
-  culiacan: { left: 51, top: 56 },
-  sinaloa: { left: 57, top: 58 },
-  mazatlan: { left: 50, top: 68 },
-  "los-cabos": { left: 27, top: 69 },
-  guadalajara: { left: 66, top: 86 },
+const LOCATION_MAP_BOUNDS = {
+  north: 30.4,
+  south: 19.2,
+  west: -112.8,
+  east: -102,
+  insetX: 6,
+  insetY: 5,
+};
+const LOCATION_LABEL_SIDES = {
+  "los-mochis": "left",
+  "los-cabos": "left",
+  guadalajara: "left",
 };
 
 const state = {
@@ -222,9 +225,34 @@ function cityLabel(value) {
     "los-mochis": "Los Mochis",
     mazatlan: "Mazatlán",
     obregon: "Ciudad Obregón",
-    sinaloa: "Sinaloa",
   };
   return labels[value] || titleCase(value);
+}
+
+function cityCoordinates(locations) {
+  const points = locations
+    .map((location) => ({ lat: Number(location.lat), lng: Number(location.lng) }))
+    .filter(({ lat, lng }) => Number.isFinite(lat) && Number.isFinite(lng));
+  if (!points.length) return null;
+  return points.reduce(
+    (average, point) => ({
+      lat: average.lat + point.lat / points.length,
+      lng: average.lng + point.lng / points.length,
+    }),
+    { lat: 0, lng: 0 },
+  );
+}
+
+function projectLocationCoordinates({ lat, lng }) {
+  const { north, south, west, east, insetX, insetY } = LOCATION_MAP_BOUNDS;
+  const horizontalRange = 100 - insetX * 2;
+  const verticalRange = 100 - insetY * 2;
+  const left = insetX + ((lng - west) / (east - west)) * horizontalRange;
+  const top = insetY + ((north - lat) / (north - south)) * verticalRange;
+  return {
+    left: Math.min(100 - insetX, Math.max(insetX, left)),
+    top: Math.min(100 - insetY, Math.max(insetY, top)),
+  };
 }
 
 function isUnavailable(record) {
@@ -976,25 +1004,62 @@ async function renderLocationsPage() {
     cityGroups.get(key).push(location);
   });
 
+  const mappedCityGroups = [...cityGroups.entries()]
+    .map(([city, branches]) => {
+      const coordinates = cityCoordinates(branches);
+      return coordinates
+        ? { city, branches, coordinates, position: projectLocationCoordinates(coordinates) }
+        : null;
+    })
+    .filter(Boolean)
+    .sort((first, second) => second.coordinates.lat - first.coordinates.lat);
+
+  if (mappedCityGroups.length !== cityGroups.size) {
+    console.warn("No se pudieron ubicar en el mapa algunas ciudades sin coordenadas válidas.");
+  }
+
   map.innerHTML = `
-    <div class="network-map__canvas" aria-label="Mapa de ciudades con distribuidores GB Automotriz">
-      <div class="network-map__coast" aria-hidden="true"></div>
+    <div class="network-map__canvas" role="group" aria-label="Mapa de ciudades con distribuidores GB Automotriz">
+      <svg
+        class="network-map__geography"
+        viewBox="0 0 100 100"
+        width="100%"
+        height="100%"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          class="network-map__land network-map__land--mainland"
+          d="M 5 -5 C 8 8 13 18 21 27 C 28 36 37 43 46 50 C 51 55 54 60 58 64 C 65 72 75 79 87 88 C 93 93 98 98 105 103 L 105 -5 Z"
+        />
+        <path
+          class="network-map__land network-map__land--baja"
+          d="M -4 21 C 0 32 5 43 12 53 C 18 62 25 68 30 71 C 33 71 36 68 35 64 C 31 57 26 50 22 43 C 18 35 13 28 8 21 Z"
+        />
+        <path class="network-map__state-line" d="M 8 12 C 21 17 33 18 47 17" />
+        <path class="network-map__state-line" d="M 25 34 C 38 37 50 39 64 42" />
+        <path class="network-map__state-line" d="M 46 51 C 57 52 69 55 80 59" />
+        <path class="network-map__state-line" d="M 58 65 C 69 67 79 72 91 80" />
+        <path class="network-map__state-line" d="M 8 45 C 13 47 17 48 22 47" />
+      </svg>
       <span class="network-map__region network-map__region--sonora">Sonora</span>
       <span class="network-map__region network-map__region--sinaloa">Sinaloa</span>
       <span class="network-map__region network-map__region--bcs">Baja California Sur</span>
       <span class="network-map__region network-map__region--jalisco">Jalisco</span>
-      ${[...cityGroups.entries()]
-        .map(([city, branches]) => {
-          const position = LOCATION_MARKERS[city] || { left: 50, top: 50 };
+      ${mappedCityGroups
+        .map(({ city, branches, position }) => {
+          const labelSide = LOCATION_LABEL_SIDES[city] || "right";
           return `
             <button
-              class="network-map__marker"
+              class="network-map__marker network-map__marker--label-${labelSide}"
               type="button"
               data-map-city="${escapeHtml(city)}"
-              style="--marker-left:${position.left}%; --marker-top:${position.top}%"
+              style="--marker-left:${position.left.toFixed(2)}%; --marker-top:${position.top.toFixed(2)}%"
               aria-label="Mostrar ${branches.length} ${branches.length === 1 ? "ubicación" : "ubicaciones"} en ${escapeHtml(cityLabel(city))}"
+              aria-pressed="false"
             >
-              <span>${branches.length}</span>
+              <span class="network-map__pin" aria-hidden="true"><b>${branches.length}</b></span>
               <strong>${escapeHtml(cityLabel(city))}</strong>
             </button>
           `;
@@ -1024,7 +1089,9 @@ async function renderLocationsPage() {
       button.setAttribute("aria-pressed", String(active));
     });
     map.querySelectorAll("[data-map-city]").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.mapCity === selectedCity);
+      const active = button.dataset.mapCity === selectedCity;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
   }
 
@@ -1035,19 +1102,35 @@ async function renderLocationsPage() {
     selectedCity = button.dataset.city || "";
     applyLocationFilters();
   });
+
+  function setLocationView(showMap) {
+    layout?.classList.toggle("is-map-view", showMap);
+    if (viewToggle) {
+      viewToggle.textContent = showMap ? "Ver lista" : "Ver en el mapa";
+      viewToggle.setAttribute("aria-pressed", String(showMap));
+    }
+    layout?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   map.addEventListener("click", (event) => {
     const button = event.target.closest("[data-map-city]");
     if (!button) return;
     selectedCity = selectedCity === button.dataset.mapCity ? "" : button.dataset.mapCity;
     applyLocationFilters();
-    document.querySelector("#location-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.matchMedia("(max-width: 1024px)").matches) {
+      setLocationView(false);
+      if (event.detail === 0) {
+        const firstResult = list.querySelector(".location-card");
+        if (firstResult) {
+          firstResult.tabIndex = -1;
+          firstResult.focus({ preventScroll: true });
+        }
+      }
+    }
   });
   viewToggle?.addEventListener("click", () => {
     const showMap = !layout?.classList.contains("is-map-view");
-    layout?.classList.toggle("is-map-view", showMap);
-    viewToggle.textContent = showMap ? "Ver lista" : "Ver en el mapa";
-    viewToggle.setAttribute("aria-pressed", String(showMap));
-    layout?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setLocationView(showMap);
   });
 
   applyLocationFilters();
