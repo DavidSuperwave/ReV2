@@ -39,3 +39,12 @@ root, select no framework preset, and leave the build command and output directo
 
 When a supplied vehicle image is unavailable, the storefront displays its pending-image
 state instead of inventing a vehicle photo.
+
+## Demo-only Ford image
+
+`assets/brands/ford-ranger-black-feature-v2.jpg` is an AI-edited demo image derived
+from a Ranger reference on the official
+[Ford México Ranger 2025 product page](https://www.ford.mx/camiones/ranger/2025/).
+Its black paint, background, and framing were generated for this static display demo;
+it is not an official Ford campaign image. Confirm Ford's reuse permission before
+using the source material in a commercial or production release.
