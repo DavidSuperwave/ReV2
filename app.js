@@ -10,13 +10,14 @@ const PAGE_SIZE = PAGE === "home" ? 6 : 12;
 const SEO_ORIGIN = "https://gbautomotriz.mx";
 const SEO_DEFAULT_IMAGE = `${SEO_ORIGIN}/assets/branding/dealership-hero.png`;
 const GENERAL_WHATSAPP_NUMBER = "526444152100";
-const LOCATION_MAP_BOUNDS = {
-  north: 30.4,
-  south: 19.2,
-  west: -112.8,
-  east: -102,
-  insetX: 6,
-  insetY: 5,
+const LOCATION_MAP_POSITIONS = {
+  hermosillo: { left: 53, top: 25 },
+  obregon: { left: 56, top: 37 },
+  "los-mochis": { left: 61, top: 50 },
+  culiacan: { left: 69, top: 58 },
+  mazatlan: { left: 77, top: 69 },
+  "los-cabos": { left: 55, top: 77 },
+  guadalajara: { left: 90, top: 89 },
 };
 const LOCATION_LABEL_SIDES = {
   "los-mochis": "left",
@@ -227,32 +228,6 @@ function cityLabel(value) {
     obregon: "Ciudad Obregón",
   };
   return labels[value] || titleCase(value);
-}
-
-function cityCoordinates(locations) {
-  const points = locations
-    .map((location) => ({ lat: Number(location.lat), lng: Number(location.lng) }))
-    .filter(({ lat, lng }) => Number.isFinite(lat) && Number.isFinite(lng));
-  if (!points.length) return null;
-  return points.reduce(
-    (average, point) => ({
-      lat: average.lat + point.lat / points.length,
-      lng: average.lng + point.lng / points.length,
-    }),
-    { lat: 0, lng: 0 },
-  );
-}
-
-function projectLocationCoordinates({ lat, lng }) {
-  const { north, south, west, east, insetX, insetY } = LOCATION_MAP_BOUNDS;
-  const horizontalRange = 100 - insetX * 2;
-  const verticalRange = 100 - insetY * 2;
-  const left = insetX + ((lng - west) / (east - west)) * horizontalRange;
-  const top = insetY + ((north - lat) / (north - south)) * verticalRange;
-  return {
-    left: Math.min(100 - insetX, Math.max(insetX, left)),
-    top: Math.min(100 - insetY, Math.max(insetY, top)),
-  };
 }
 
 function isUnavailable(record) {
@@ -1006,47 +981,24 @@ async function renderLocationsPage() {
 
   const mappedCityGroups = [...cityGroups.entries()]
     .map(([city, branches]) => {
-      const coordinates = cityCoordinates(branches);
-      return coordinates
-        ? { city, branches, coordinates, position: projectLocationCoordinates(coordinates) }
-        : null;
+      const position = LOCATION_MAP_POSITIONS[city];
+      return position ? { city, branches, position } : null;
     })
     .filter(Boolean)
-    .sort((first, second) => second.coordinates.lat - first.coordinates.lat);
+    .sort((first, second) => first.position.top - second.position.top);
 
   if (mappedCityGroups.length !== cityGroups.size) {
-    console.warn("No se pudieron ubicar en el mapa algunas ciudades sin coordenadas válidas.");
+    console.warn("No se pudieron ubicar en el mapa algunas ciudades sin una posición calibrada.");
   }
 
   map.innerHTML = `
     <div class="network-map__canvas" role="group" aria-label="Mapa de ciudades con distribuidores GB Automotriz">
-      <svg
-        class="network-map__geography"
-        viewBox="0 0 100 100"
-        width="100%"
-        height="100%"
-        preserveAspectRatio="none"
+      <img
+        class="network-map__background"
+        src="${route("assets/branding/gb-regional-map-background.jpg")}"
+        alt=""
         aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          class="network-map__land network-map__land--mainland"
-          d="M 5 -5 C 8 8 13 18 21 27 C 28 36 37 43 46 50 C 51 55 54 60 58 64 C 65 72 75 79 87 88 C 93 93 98 98 105 103 L 105 -5 Z"
-        />
-        <path
-          class="network-map__land network-map__land--baja"
-          d="M -4 21 C 0 32 5 43 12 53 C 18 62 25 68 30 71 C 33 71 36 68 35 64 C 31 57 26 50 22 43 C 18 35 13 28 8 21 Z"
-        />
-        <path class="network-map__state-line" d="M 8 12 C 21 17 33 18 47 17" />
-        <path class="network-map__state-line" d="M 25 34 C 38 37 50 39 64 42" />
-        <path class="network-map__state-line" d="M 46 51 C 57 52 69 55 80 59" />
-        <path class="network-map__state-line" d="M 58 65 C 69 67 79 72 91 80" />
-        <path class="network-map__state-line" d="M 8 45 C 13 47 17 48 22 47" />
-      </svg>
-      <span class="network-map__region network-map__region--sonora">Sonora</span>
-      <span class="network-map__region network-map__region--sinaloa">Sinaloa</span>
-      <span class="network-map__region network-map__region--bcs">Baja California Sur</span>
-      <span class="network-map__region network-map__region--jalisco">Jalisco</span>
+      />
       ${mappedCityGroups
         .map(({ city, branches, position }) => {
           const labelSide = LOCATION_LABEL_SIDES[city] || "right";
